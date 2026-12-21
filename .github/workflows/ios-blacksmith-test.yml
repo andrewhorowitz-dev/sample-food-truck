@@ -1,0 +1,24 @@
+name: iOS Blacksmith Build Test
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    runs-on: blacksmith-6vcpu-macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check Xcode & macOS environment
+        run: |
+          sw_vers
+          xcodebuild -version
+      - name: Build Food Truck for iOS Simulator
+        run: |
+          xcodebuild build \
+            -project "Food Truck.xcodeproj" \
+            -scheme "Food Truck" \
+            -destination "generic/platform=iOS Simulator" \
+            CODE_SIGNING_ALLOWED=NO
